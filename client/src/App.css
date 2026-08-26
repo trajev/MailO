@@ -1,0 +1,479 @@
+/* =========================
+   GLOBAL
+   ========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+   ========================= */
+
+.container {
+  width: 100%;
+  max-width: 850px;
+
+  margin: 40px auto;
+  padding: 32px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    0 12px 30px rgba(0, 0, 0, 0.04);
+
+  text-align: left;
+}
+
+
+/* =========================
+   TITLE
+   ========================= */
+
+h1 {
+  margin: 0 0 30px;
+
+  font-size: 30px;
+  font-weight: 700;
+
+  color: #111827;
+
+  text-align: left;
+}
+
+
+/* =========================
+   INPUT SECTION
+   ========================= */
+
+.input-section {
+  width: 100%;
+}
+
+.input-row {
+  margin-bottom: 22px;
+}
+
+.input-row label,
+.action-section label,
+.response-section > label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #374151;
+}
+
+
+/* =========================
+   INPUTS
+   ========================= */
+
+input,
+textarea {
+  width: 100%;
+
+  padding: 12px 14px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #111827;
+
+  font-family: inherit;
+  font-size: 15px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af;
+}
+
+input:hover,
+textarea:hover {
+  border-color: #9ca3af;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea {
+  min-height: 130px;
+
+  resize: vertical;
+}
+
+
+/* =========================
+   TONE SECTION
+   ========================= */
+
+.action-section {
+  margin-top: 8px;
+  margin-bottom: 22px;
+}
+
+.button-group {
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 8px;
+}
+
+.button-group button {
+  padding: 8px 18px;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #374151;
+
+  cursor: pointer;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.button-group button:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.button-group button:active {
+  transform: translateY(1px);
+}
+
+.button-group button.active {
+  background: #2563eb;
+
+  color: #ffffff;
+
+  border-color: #2563eb;
+
+  box-shadow:
+    0 2px 5px rgba(37, 99, 235, 0.2);
+}
+
+
+/* =========================
+   BUTTON ACTIONS
+   ========================= */
+
+.email-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+.generate-btn, .copy-email-btn, 
+.send-email-btn {
+  padding: 12px 22px;
+
+  border: none;
+  border-radius: 8px;
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* Generate */
+
+.generate-btn {
+  background: darkgreen;
+
+  box-shadow:
+    0 2px 5px rgba(37, 99, 235, 0.2);
+}
+
+.generate-btn:hover {
+  background: teal;
+
+  box-shadow:
+    0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+.generate-btn:active {
+  transform: translateY(1px);
+}
+
+.generate-btn:disabled {
+  background: #9ca3af;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+}
+
+
+/* Send Email */
+
+.copy-email-btn, .send-email-btn {
+  margin-top: 15px;
+
+  background: #16a34a;
+
+  box-shadow:
+    0 2px 5px rgba(22, 163, 74, 0.2);
+}
+
+.copy-email-btn, .send-email-btn:hover {
+  background: #15803d;
+
+  box-shadow:
+    0 4px 10px rgba(22, 163, 74, 0.25);
+}
+
+.copy-email-btn, .send-email-btn:active {
+  transform: translateY(1px);
+}
+
+
+/* =========================
+   GENERATED EMAIL
+   ========================= */
+
+.response-section {
+  width: 100%;
+
+  margin-top: 34px;
+}
+
+.email-result {
+  width: 100%;
+
+  margin-top: 10px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  text-align: left;
+
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+
+/* =========================
+   EMAIL HEADER
+   ========================= */
+
+.email-header {
+  padding: 18px 22px;
+
+  background: #f9fafb;
+}
+
+.email-field {
+  display: flex;
+
+  align-items: flex-start;
+
+  margin-bottom: 10px;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+  text-align: left;
+
+  color: #374151;
+}
+
+.email-field:last-child {
+  margin-bottom: 0;
+}
+
+.email-label {
+  width: 80px;
+
+  min-width: 80px;
+
+  font-weight: 600;
+
+  color: #6b7280;
+
+  text-align: left;
+}
+
+
+/* =========================
+   EMAIL DIVIDER
+   ========================= */
+
+.email-result hr {
+  height: 1px;
+
+  margin: 0;
+
+  border: none;
+
+  background: #e5e7eb;
+}
+
+
+/* =========================
+   EMAIL BODY
+   ========================= */
+
+.email-body {
+  padding: 26px 22px;
+
+  color: #1f2937;
+
+  font-size: 15px;
+
+  line-height: 1.8;
+
+  text-align: left;
+
+  white-space: pre-wrap;
+
+  overflow-wrap: break-word;
+}
+
+
+/* =========================
+   PLACEHOLDER
+   ========================= */
+
+.response-placeholder {
+  margin-top: 30px;
+
+  padding: 35px 20px;
+
+  border: 1px dashed #d1d5db;
+
+  border-radius: 10px;
+
+  background: #f9fafb;
+
+  color: #9ca3af;
+
+  font-size: 14px;
+
+  text-align: center;
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 700px) {
+  .container {
+    margin: 20px;
+
+    padding: 22px;
+
+    border-radius: 10px;
+  }
+
+  h1 {
+    font-size: 25px;
+
+    margin-bottom: 24px;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .button-group button {
+    width: 100%;
+  }
+
+  .email-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .generate-btn {
+    width: 100%;
+  }
+
+  .send-email-btn {
+    width: 100%;
+  }
+
+  .email-field {
+    flex-direction: column;
+
+    gap: 3px;
+  }
+
+  .email-label {
+    width: auto;
+  }
+
+  .email-body {
+    padding: 20px 18px;
+  }
+}
