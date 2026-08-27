@@ -1,4 +1,14 @@
+import axios from 'axios';
+
 const BASE_URL = 'http://localhost:8080/api';
+
+// Create a configured Axios instance
+const api = axios.create({
+  baseURL: BASE_URL,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
 
 /**
  * Sends a request to the backend API to generate an email based on inputs.
@@ -10,23 +20,24 @@ const BASE_URL = 'http://localhost:8080/api';
  * @returns {Promise<string>} The generated email text
  */
 export async function generateEmail({ toName, description, tone }) {
-  const response = await fetch(`${BASE_URL}/generateMail`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
+  try {
+    const response = await api.post('/generateMail', {
       toName,
       description,
       tone,
-    }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`Server error: ${response.status}`);
+    });
+    return response.data.result;
+  } catch (error) {
+    let errorMessage = error.message || 'Server error occurred';
+    if (error.response?.data) {
+      const data = error.response.data;
+      if (data.errors && data.errors.length > 0) {
+        errorMessage = data.errors.map((err) => err.defaultMessage).join(', ');
+      } else if (data.message) {
+        errorMessage = data.message;
+      }
+    }
+    throw new Error(errorMessage);
   }
-
-  const data = await response.json();
-  return data.result;
 }
 

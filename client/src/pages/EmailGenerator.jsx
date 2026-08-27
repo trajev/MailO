@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import { generateEmail } from '../services/emailService';
 import EmailForm from '../components/EmailForm';
 import EmailResult from '../components/EmailResult';
 import LoadingState from '../components/LoadingState';
 import ErrorMessage from '../components/ErrorMessage';
-import { Sparkles, Mail, Lightbulb, Zap, ShieldCheck } from 'lucide-react';
+import { LuSparkles, LuMail, LuLightbulb, LuZap } from 'react-icons/lu';
 
 export default function EmailGenerator() {
   const [toName, setToName] = useState('');
@@ -18,12 +19,23 @@ export default function EmailGenerator() {
   // Generate Email
   const handleGenerate = async () => {
     if (!toName.trim()) {
-      setError('Please enter the recipient name.');
+      const msg = 'Please enter the recipient name.';
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
     if (!description.trim()) {
-      setError('Please enter a description for the email.');
+      const msg = 'Please enter a description for the email.';
+      setError(msg);
+      toast.error(msg);
+      return;
+    }
+
+    if (description.trim().length < 10 || description.trim().length > 2000) {
+      const msg = 'Description must be between 10 and 2000 characters.';
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
@@ -39,9 +51,12 @@ export default function EmailGenerator() {
         tone
       });
       setResponse(emailResult);
+      toast.success('Email draft generated successfully!');
     } catch (err) {
       console.error(err);
-      setError(err.message || 'Error connecting to the AI server.');
+      const errMsg = err.message || 'Error connecting to the AI server.';
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setIsLoading(false);
     }
@@ -85,35 +100,50 @@ export default function EmailGenerator() {
     try {
       await navigator.clipboard.writeText(fullText);
       setIsCopied(true);
+      toast.success('Copied to clipboard!');
       setTimeout(() => setIsCopied(false), 2000);
     } catch (err) {
       console.error('Failed to copy text: ', err);
       setError('Failed to copy email to clipboard.');
+      toast.error('Failed to copy to clipboard.');
     }
   };
 
   // Send Email through Gmail
   const handleSendEmail = () => {
     if (!toName.trim()) {
-      setError('Please enter the recipient name.');
+      const msg = 'Please enter the recipient name.';
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
     if (!response) {
-      setError('Please generate an email first.');
+      const msg = 'Please generate an email first.';
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
     const emailId = prompt('Enter recipient email address:');
 
-    if (!emailId || !emailId.trim()) {
+    if (emailId === null) {
+      return;
+    }
+
+    if (!emailId.trim()) {
+      const msg = 'Email address is required.';
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailRegex.test(emailId.trim())) {
-      setError('Please enter a valid email address.');
+      const msg = 'Please enter a valid email address.';
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
@@ -125,6 +155,7 @@ export default function EmailGenerator() {
       `&su=${encodeURIComponent(subject)}` +
       `&body=${encodeURIComponent(body)}`;
 
+    toast.success('Opening Gmail draft...');
     window.open(gmailUrl, '_blank');
   };
 
@@ -136,14 +167,15 @@ export default function EmailGenerator() {
     setResponse('');
     setError('');
     setIsCopied(false);
+    toast.success('Composer cleared');
   };
 
   return (
-    <div className="space-y-10 max-w-5xl mx-auto">
+    <div className="space-y-10 max-w-10xl mx-auto">
       {/* Header Banner */}
       <div className="text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wide">
-          <Sparkles className="w-3.5 h-3.5" />
+          <LuSparkles className="w-3.5 h-3.5" />
           <span>AI Email Composer</span>
         </div>
         <h1 className="text-3xl font-extrabold sm:text-4xl md:text-5xl text-base-content tracking-tight">
@@ -160,7 +192,7 @@ export default function EmailGenerator() {
       {/* Main Studio Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Input Form Column (7 cols on desktop) */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-5 space-y-6">
           <EmailForm
             toName={toName}
             setToName={setToName}
@@ -174,7 +206,7 @@ export default function EmailGenerator() {
         </div>
 
         {/* Output & Status Column (5 cols on desktop) */}
-        <div className="lg:col-span-5 space-y-6 flex flex-col">
+        <div className="lg:col-span-7 space-y-6 flex flex-col">
           {isLoading && <LoadingState />}
 
           {!isLoading && response && (
@@ -192,7 +224,7 @@ export default function EmailGenerator() {
           {!isLoading && !response && (
             <div className="card bg-base-100 border border-base-200 border-dashed p-8 rounded-2xl flex flex-col items-center justify-center text-center min-h-[380px] space-y-4">
               <div className="bg-base-200/80 p-4 rounded-2xl text-base-content/40">
-                <Mail className="h-8 w-8 text-primary/70" />
+                <LuMail className="h-8 w-8 text-primary/70" />
               </div>
               <div className="space-y-1">
                 <h3 className="font-bold text-lg text-base-content">No draft generated yet</h3>
@@ -202,11 +234,11 @@ export default function EmailGenerator() {
               </div>
               <div className="pt-2 flex items-center justify-center gap-4 text-xs text-base-content/50">
                 <span className="flex items-center gap-1">
-                  <Zap className="w-3.5 h-3.5 text-primary" /> Instant AI
+                  <LuZap className="w-3.5 h-3.5 text-primary" /> Instant AI
                 </span>
                 <span>•</span>
                 <span className="flex items-center gap-1">
-                  <Lightbulb className="w-3.5 h-3.5 text-secondary" /> 3 Tone Styles
+                  <LuLightbulb className="w-3.5 h-3.5 text-secondary" /> 3 Tone Styles
                 </span>
               </div>
             </div>
@@ -216,4 +248,3 @@ export default function EmailGenerator() {
     </div>
   );
 }
-

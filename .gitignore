@@ -1,25 +1,75 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
+# =========================================================================
+# Mail'O - Optimized Repository Git Ignore Configuration
+# Supports React (Vite/Node) frontend and Spring Boot (Maven/Java) backend
+# =========================================================================
+
+# --- Systems & OS Files ---
+.DS_Store
+.DS_Store?
+._*
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# --- Secrets and Environments ---
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env
+**/.env.*
+*.local
+
+# --- Frontend Dependencies & Build Artifacts (client) ---
+client/node_modules/
+client/dist/
+client/dist-ssr/
+client/.svelte-kit/
+client/.next/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- Backend Build Artifacts & Maven (server) ---
+server/target/
+server/HELP.md
+**/target/
+**/*.class
+**/*.war
+**/*.ear
+**/*.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+# --- Maven Wrapper ---
+# We keep the mvnw wrappers, but ignore the compiled jar if it downloaded locally
+# server/.mvn/wrapper/maven-wrapper.jar
 
-### IntelliJ IDEA ###
-.idea
+# --- IDEs, Editors & Tooling ---
+# IntelliJ IDEA
+.idea/
 *.iws
 *.iml
 *.ipr
+out/
 
-### NetBeans ###
+# Visual Studio Code
+.vscode/
+!.vscode/extensions.json
+.history/
+*.code-workspace
+
+# Eclipse STS / NetBeans
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
 /nbproject/private/
 /nbbuild/
 /dist/
@@ -29,8 +79,8 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
-.vscode/
-
-
-.env
+# Crash dumps & Log Files
+*.log
+logs/
+temp/
+tmp/

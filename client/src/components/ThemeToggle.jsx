@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { LuSun, LuMoon } from 'react-icons/lu';
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(() => {
@@ -24,9 +24,9 @@ export default function ThemeToggle() {
       type="button"
     >
       {theme === 'light' ? (
-        <Moon className="w-5 h-5 text-base-content/70 hover:text-base-content transition-colors" />
+        <LuMoon className="w-5 h-5 text-base-content/70 hover:text-base-content transition-colors" />
       ) : (
-        <Sun className="w-5 h-5 text-warning hover:text-warning/80 transition-colors" />
+        <LuSun className="w-5 h-5 text-warning hover:text-warning/80 transition-colors" />
       )}
     </button>
   );

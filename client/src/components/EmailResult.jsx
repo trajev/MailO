@@ -1,4 +1,4 @@
-import { Copy, Check, Send, RotateCw, Trash2 } from 'lucide-react';
+import { LuCopy, LuCheck, LuSend, LuRotateCw, LuTrash2 } from 'react-icons/lu';
 
 export default function EmailResult({
   toName,
@@ -82,12 +82,12 @@ export default function EmailResult({
           >
             {isCopied ? (
               <>
-                <Check className="w-4 h-4 text-success animate-scale-in" />
+                <LuCheck className="w-4 h-4 text-success animate-scale-in" />
                 <span className="text-success font-medium">Copied!</span>
               </>
             ) : (
               <>
-                <Copy className="w-4 h-4" />
+                <LuCopy className="w-4 h-4" />
                 <span>Copy</span>
               </>
             )}
@@ -99,7 +99,7 @@ export default function EmailResult({
             className="btn btn-primary btn-sm gap-2"
             title="Open in Gmail"
           >
-            <Send className="w-4 h-4" />
+            <LuSend className="w-4 h-4" />
             <span>Send Email</span>
           </button>
         </div>
@@ -111,7 +111,7 @@ export default function EmailResult({
             className="btn btn-ghost btn-sm text-base-content/70 hover:text-primary gap-2"
             title="Regenerate draft with current options"
           >
-            <RotateCw className="w-4 h-4" />
+            <LuRotateCw className="w-4 h-4" />
             <span>Regenerate</span>
           </button>
 
@@ -121,7 +121,7 @@ export default function EmailResult({
             className="btn btn-ghost btn-sm text-base-content/70 hover:text-error gap-2"
             title="Clear all fields and restart"
           >
-            <Trash2 className="w-4 h-4" />
+            <LuTrash2 className="w-4 h-4" />
             <span>Clear</span>
           </button>
         </div>

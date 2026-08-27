@@ -1,4 +1,4 @@
-import { Sparkles, User, FileText, Sliders } from 'lucide-react';
+import { LuSparkles, LuUser, LuFileText, LuSlidersHorizontal } from 'react-icons/lu';
 
 const TONES = [
   { id: 'PROFESSIONAL', label: 'Professional', description: 'Formal, polite, business-appropriate' },
@@ -27,7 +27,7 @@ export default function EmailForm({
       <div className="form-control w-full space-y-1.5">
         <label className="label py-0">
           <span className="label-text font-semibold text-base-content flex items-center gap-1.5">
-            <User className="w-4 h-4 text-primary" />
+            <LuUser className="w-4 h-4 text-primary" />
             Recipient Name
           </span>
           <span className="label-text-alt text-base-content/50">Required</span>
@@ -47,7 +47,7 @@ export default function EmailForm({
       <div className="form-control w-full space-y-1.5">
         <label className="label py-0">
           <span className="label-text font-semibold text-base-content flex items-center gap-1.5">
-            <FileText className="w-4 h-4 text-primary" />
+            <LuFileText className="w-4 h-4 text-primary" />
             What is this email about?
           </span>
           <span className="label-text-alt text-base-content/50">Required</span>
@@ -66,7 +66,7 @@ export default function EmailForm({
       <div className="form-control w-full space-y-1.5">
         <label className="label py-0">
           <span className="label-text font-semibold text-base-content flex items-center gap-1.5">
-            <Sliders className="w-4 h-4 text-primary" />
+            <LuSlidersHorizontal className="w-4 h-4 text-primary" />
             Select Tone
           </span>
         </label>
@@ -108,7 +108,7 @@ export default function EmailForm({
             </>
           ) : (
             <>
-              <Sparkles className="w-5 h-5" />
+              <LuSparkles className="w-5 h-5" />
               Generate AI Email
             </>
           )}

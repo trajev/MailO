@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
-import { Mail } from 'lucide-react';
+import { LuMail } from 'react-icons/lu';
 
 export default function Navbar() {
   const linkClass = ({ isActive }) =>
@@ -16,7 +16,7 @@ export default function Navbar() {
       <div className="flex-1">
         <NavLink to="/" className="flex items-center gap-2 font-bold text-xl tracking-tight text-primary transition-opacity hover:opacity-90">
           <div className="bg-primary/10 p-2 rounded-xl">
-            <Mail className="w-5 h-5 text-primary" />
+            <LuMail className="w-5 h-5 text-primary" />
           </div>
           <span>Mail<span className="text-secondary">O</span></span>
         </NavLink>

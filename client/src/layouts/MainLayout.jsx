@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -10,6 +11,22 @@ export default function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      <Toaster 
+        position="top-right" 
+        toastOptions={{
+          className: 'bg-base-200 text-base-content border border-base-300 rounded-xl shadow-lg',
+          success: {
+            duration: 3000,
+            iconTheme: {
+              primary: '#10B981',
+              secondary: '#FFFFFF',
+            },
+          },
+          error: {
+            duration: 4000,
+          },
+        }}
+      />
     </div>
   );
 }
